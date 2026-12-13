@@ -529,7 +529,7 @@
   <footer class="foot">
     <span class="fname">مومو شاورما</span>
     <p>٧ شارع كامل مرسي، الأزاريتة والشاطبي، باب شرق، الإسكندرية</p>
-    <p>واتساب: <a href="https://wa.me/201010482014" target="_blank" rel="noopener">01010482014</a></p>
+    <p>واتساب: 01010482014</p>
     <p>معاينة تجريبية غير رسمية — مش الموقع الرسمي لمومو شاورما.</p>
   </footer>
 </div>
@@ -594,9 +594,9 @@
   <div class="done" id="doneStep" style="display:none">
     <div class="tick">✓</div>
     <h3>الطلب اتحفظ في المعاينة</h3>
-    <p>في النسخة الحقيقية الطلب بيوصل للمطعم على طول. هنا محفوظ على الجهاز ده وبيظهر في لوحة الطلبات.</p>
+    <p>دي نسخة تجريبية، فمفيش طلب بيتبعت لأي حد. الطلب محفوظ على الجهاز ده وبيظهر في لوحة الطلبات.</p>
     <a class="btn" href="dashboard.html" target="_blank" rel="noopener">افتح لوحة الطلبات</a>
-    <button class="linkbtn" type="button" id="openWaAgain">افتح واتساب تاني</button>
+    <button class="linkbtn" type="button" id="openWaAgain">شوف الطلب في اللوحة</button>
     <button class="linkbtn" type="button" id="newOrder">اطلب تاني</button>
   </div>
 </section>
@@ -604,6 +604,7 @@
 <script>
 (function(){
   var WA_NUMBER = "201010482014";
+  var FROZEN = true;
   var STORE = "momo.orders.v1";
   var cart = {};
   var items = {};
@@ -716,6 +717,7 @@
 
   function refreshHref(){
     if(count() === 0){ waBtn.setAttribute("href", "#"); return; }
+    if(FROZEN){ waBtn.setAttribute("href", "#"); return; }
     waBtn.setAttribute("href", "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message(customer())));
   }
 
@@ -750,6 +752,7 @@
     if(!cust.name){ e.preventDefault(); formErr.textContent = "اكتب اسمك الأول."; formErr.hidden = false; fName.setAttribute("aria-invalid","true"); fName.focus(); return; }
     if(!validMobile(cust.mobile)){ e.preventDefault(); formErr.textContent = "رقم الموبايل مش مظبوط — اكتبه زي 01012345678."; formErr.hidden = false; fMobile.setAttribute("aria-invalid","true"); fMobile.focus(); return; }
     if(!cust.area){ e.preventDefault(); formErr.textContent = "اكتب المنطقة أو العنوان عشان الطلب يوصل."; formErr.hidden = false; fArea.setAttribute("aria-invalid","true"); fArea.focus(); return; }
+    if(FROZEN){ e.preventDefault(); refreshHref(); saveOrder(cust); showDone(); return; }
     refreshHref();
     saveOrder(cust);
     setTimeout(function(){ showDone(); }, 400);
@@ -789,6 +792,7 @@
     render(); goCart(); close();
   });
   document.getElementById("openWaAgain").addEventListener("click", function(){
+    if(FROZEN) return;
     window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message(customer())), "_blank");
   });
 
