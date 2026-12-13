@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>مومو شاورما — منيو وطلب (معاينة تجريبية)</title>
+<meta name="description" content="معاينة تجريبية غير رسمية لصفحة طلبات مومو شاورما — الإسكندرية.">
+<meta name="theme-color" content="#FBF7F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#B4451F;
+    --brand-dark:#8F3516;
+    --ink:#211B17;
+    --muted:#7A6E66;
+    --line:#EDE3DA;
+    --bg:#FBF7F3;
+    --card:#FFFFFF;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    padding-bottom:104px;
+  }
+  .wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px}
+
+  /* شريط المعاينة — ثابت وواضح */
+  .notice{
+    position:sticky;top:0;z-index:60;
+    background:#211B17;color:#FBF7F3;
+    font-size:13.5px;line-height:1.45;
+    padding:9px 14px;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .notice strong{color:#FFD9A8;font-weight:700}
+
+  header.head{padding:22px 0 6px}
+  .head h1{margin:0;font-size:27px;line-height:1.25;letter-spacing:-.2px}
+  .head .sub{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+  .head .meta{margin:10px 0 0;font-size:13px;color:var(--muted)}
+  .head .meta span{color:var(--brand);font-weight:700}
+
+  .chips{
+    display:flex;gap:8px;overflow-x:auto;
+    padding:14px 0 4px;margin:0 -16px;padding-inline:16px;
+    scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;white-space:nowrap;
+    font-size:13.5px;font-weight:500;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:7px 13px;text-decoration:none;
+  }
+  .chip:active{background:#F6EDE6}
+
+  .sec{margin-top:26px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .sec h2{margin:0;font-size:18px;line-height:1.3}
+  .sec-count{font-size:12px;color:var(--muted);white-space:nowrap}
+
+  .items{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:0}
+  .item-txt{min-width:0;flex:1}
+  .item-name{font-size:15.5px;font-weight:500;display:block}
+  .item-side{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .price{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--brand)}
+  .price em{font-style:normal;font-size:11.5px;font-weight:500;color:var(--muted)}
+  .add{
+    width:38px;height:38px;border-radius:50%;border:0;
+    background:var(--brand);color:#fff;font-size:20px;line-height:1;
+    font-family:inherit;cursor:pointer;
+    display:grid;place-items:center;
+    transition:transform .12s ease,background .12s ease;
+  }
+  .add:active{transform:scale(.9)}
+  .add.hit{background:var(--brand-dark)}
+
+  footer.foot{margin-top:34px;padding:22px 0 26px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+  footer .fname{color:var(--ink);font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+  footer p{margin:4px 0}
+  footer a{color:var(--brand);text-decoration:none;font-weight:700}
+
+  /* شريط السلة */
+  .cartbar{
+    position:fixed;inset-inline:0;bottom:0;z-index:55;
+    background:rgba(251,247,243,.96);
+    backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+  }
+  .cartbar .wrap{display:flex;align-items:center;gap:12px}
+  .cartbar .info{flex:1;min-width:0}
+  .cartbar .label{font-size:12px;color:var(--muted);display:block;line-height:1.3}
+  .cartbar .sum{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+  .cartbar .sum small{font-size:12px;font-weight:500;color:var(--muted)}
+  .btn{
+    font-family:inherit;font-size:14.5px;font-weight:700;
+    border:0;border-radius:999px;padding:12px 20px;cursor:pointer;
+    background:var(--brand);color:#fff;
+  }
+  .btn:disabled{background:#D9CCC2;color:#fff;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--line);font-weight:500;font-size:13px;padding:9px 14px}
+
+  /* لوحة السلة */
+  .sheet{
+    position:fixed;inset-inline:0;bottom:0;z-index:70;
+    background:var(--card);
+    border-radius:18px 18px 0 0;
+    box-shadow:0 -10px 40px rgba(33,27,23,.18);
+    transform:translateY(102%);
+    transition:transform .22s ease;
+    max-height:86vh;display:flex;flex-direction:column;
+  }
+  .sheet.open{transform:translateY(0)}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px}
+  .sheet-head h2{margin:0;font-size:17px}
+  .close{background:none;border:0;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:4px 6px;font-family:inherit}
+  .lines{list-style:none;margin:0;padding:0 16px;overflow-y:auto;flex:1}
+  .line{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .line-txt{flex:1;min-width:0}
+  .line-name{display:block;font-size:14.5px;font-weight:500}
+  .line-price{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .stepper{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px}
+  .stepper button{
+    width:28px;height:28px;border:0;background:none;color:var(--brand);
+    font-size:17px;font-family:inherit;cursor:pointer;border-radius:50%;line-height:1;
+  }
+  .stepper button:active{background:#F6EDE6}
+  .stepper span{min-width:20px;text-align:center;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+  .sheet-foot{padding:12px 16px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .total-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+  .total-row span{font-size:13px;color:var(--muted)}
+  .total-row b{font-size:19px;font-variant-numeric:tabular-nums}
+  .sheet-foot .btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;font-size:15px;line-height:1.25}
+  .empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:14px}
+  .scrim{position:fixed;inset:0;background:rgba(33,27,23,.32);z-index:65;opacity:0;pointer-events:none;transition:opacity .2s}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .wa-ico{width:17px;height:17px;flex:0 0 auto}
+
+  @media (min-width:768px){
+    .head h1{font-size:32px}
+    .item-name{font-size:16px}
+    .notice{font-size:14px;padding:11px 14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sheet{transition:none}.add{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="notice" role="note"><strong>معاينة تجريبية غير رسمية</strong> — مش الموقع الرسمي لمومو شاورما</div>
+
+<div class="wrap">
+  <header class="head">
+    <h1>مومو شاورما</h1>
+    <p class="sub">شاورما ومشويات · الأزاريتة والشاطبي، الإسكندرية</p>
+    <p class="meta">يوميًا من ١٢ الظهر لـ ٢ بعد منتصف الليل · <span>٨ أقسام · ٤٠ صنف</span></p>
+  </header>
+
+  <nav class="chips" aria-label="أقسام المنيو">
+        <a class="chip" href="#sec-1">مخصوص مومو</a>
+        <a class="chip" href="#sec-2">بطاطا حلوة</a>
+        <a class="chip" href="#sec-3">بطاطس</a>
+        <a class="chip" href="#sec-4">أصناف مومو الأصلية</a>
+        <a class="chip" href="#sec-5">ابتكارات</a>
+        <a class="chip" href="#sec-6">مشروبات</a>
+        <a class="chip" href="#sec-7">صوصات</a>
+        <a class="chip" href="#sec-8">فراخ مشوية</a>
+  </nav>
+
+  <main>
+
+      <section class="sec" id="sec-1">
+        <div class="sec-head">
+          <h2>مخصوص مومو</h2>
+          <span class="sec-count">صنفين</span>
+        </div>
+        <ul class="items">
+          <li class="item">
+            <div class="item-txt"><span class="item-name">كاساديا شاورما لحمة</span></div>
+            <div class="item-side">
+              <span class="price">200 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="0-0" data-name="كاساديا شاورما لحمة" data-price="200" aria-label="أضف كاساديا شاورما لحمة إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">كاساديا شاورما فراخ</span></div>
+            <div class="item-side">
+              <span class="price">200 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="0-1" data-name="كاساديا شاورما فراخ" data-price="200" aria-label="أضف كاساديا شاورما فراخ إلى السلة">+</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="sec" id="sec-2">
+        <div class="sec-head">
+          <h2>بطاطا حلوة</h2>
+          <span class="sec-count">٣ أصناف</span>
+        </div>
+        <ul class="items">
+          <li class="item">
+            <div class="item-txt"><span class="item-name">بطاطا بالجبنة</span></div>
+            <div class="item-side">
+              <span class="price">99 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="1-0" data-name="بطاطا بالجبنة" data-price="99" aria-label="أضف بطاطا بالجبنة إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">بطاطا بالجبنة و الشاورما</span></div>
+            <div class="item-side">
+              <span class="price">150 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="1-1" data-name="بطاطا بالجبنة و الشاورما" data-price="150" aria-label="أضف بطاطا بالجبنة و الشاورما إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">بطاطا بالجبنة و الهالابينو</span></div>
+            <div class="item-side">
+              <span class="price">125 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="1-2" data-name="بطاطا بالجبنة و الهالابينو" data-price="125" aria-label="أضف بطاطا بالجبنة و الهالابينو إلى السلة">+</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="sec" id="sec-3">
+        <div class="sec-head">
+          <h2>بطاطس</h2>
+          <span class="sec-count">٥ أصناف</span>
+        </div>
+        <ul class="items">
+          <li class="item">
+            <div class="item-txt"><span class="item-name">بطاطس مقلية</span></div>
+            <div class="item-side">
+              <span class="price">55 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="2-0" data-name="بطاطس مقلية" data-price="55" aria-label="أضف بطاطس مقلية إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">بطاطس ودجز</span></div>
+            <div class="item-side">
+              <span class="price">75 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="2-1" data-name="بطاطس ودجز" data-price="75" aria-label="أضف بطاطس ودجز إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">بطاطس كيرلي</span></div>
+            <div class="item-side">
+              <span class="price">75 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="2-2" data-name="بطاطس كيرلي" data-price="75" aria-label="أضف بطاطس كيرلي إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">بطاطس مقلية مع الجبنة و الشاورما</span></div>
+            <div class="item-side">
+              <span class="price">150 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="2-3" data-name="بطاطس مقلية مع الجبنة و الشاورما" data-price="150" aria-label="أضف بطاطس مقلية مع الجبنة و الشاورما إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">بطاطس كيرلي مع الجبنة و الشاورما</span></div>
+            <div class="item-side">
+              <span class="price">150 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="2-4" data-name="بطاطس كيرلي مع الجبنة و الشاورما" data-price="150" aria-label="أضف بطاطس كيرلي مع الجبنة و الشاورما إلى السلة">+</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="sec" id="sec-4">
+        <div class="sec-head">
+          <h2>أصناف مومو الأصلية</h2>
+          <span class="sec-count">١٠ أصناف</span>
+        </div>
+        <ul class="items">
+          <li class="item">
+            <div class="item-txt"><span class="item-name">كيزر لحمة</span></div>
+            <div class="item-side">
+              <span class="price">75 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="3-0" data-name="كيزر لحمة" data-price="75" aria-label="أضف كيزر لحمة إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">كيزر فراخ</span></div>
+            <div class="item-side">
+              <span class="price">70 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="3-1" data-name="كيزر فراخ" data-price="70" aria-label="أضف كيزر فراخ إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">رول لحمة</span></div>
+            <div class="item-side">
+              <span class="price">130 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="3-2" data-name="رول لحمة" data-price="130" aria-label="أضف رول لحمة إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">رول فراخ</span></div>
+            <div class="item-side">
+              <span class="price">120 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="3-3" data-name="رول فراخ" data-price="120" aria-label="أضف رول فراخ إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">شامي لحمة</span></div>
+            <div class="item-side">
+              <span class="price">130 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="3-4" data-name="شامي لحمة" data-price="130" aria-label="أضف شامي لحمة إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">شامي فراخ</span></div>
+            <div class="item-side">
+              <span class="price">120 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="3-5" data-name="شامي فراخ" data-price="120" aria-label="أضف شامي فراخ إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">بايتس لحمة</span></div>
+            <div class="item-side">
+              <span class="price">150 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="3-6" data-name="بايتس لحمة" data-price="150" aria-label="أضف بايتس لحمة إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">بايتس فراخ</span></div>
+            <div class="item-side">
+              <span class="price">150 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="3-7" data-name="بايتس فراخ" data-price="150" aria-label="أضف بايتس فراخ إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">فيينا لحمة</span></div>
+            <div class="item-side">
+              <span class="price">130 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="3-8" data-name="فيينا لحمة" data-price="130" aria-label="أضف فيينا لحمة إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">فيينا فراخ</span></div>
+            <div class="item-side">
+              <span class="price">120 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="3-9" data-name="فيينا فراخ" data-price="120" aria-label="أضف فيينا فراخ إلى السلة">+</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="sec" id="sec-5">
+        <div class="sec-head">
+          <h2>ابتكارات</h2>
+          <span class="sec-count">٦ أصناف</span>
+        </div>
+        <ul class="items">
+          <li class="item">
+            <div class="item-txt"><span class="item-name">تاكو شاورما</span></div>
+            <div class="item-side">
+              <span class="price">150 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="4-0" data-name="تاكو شاورما" data-price="150" aria-label="أضف تاكو شاورما إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">بايتس حواوشي</span></div>
+            <div class="item-side">
+              <span class="price">150 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="4-1" data-name="بايتس حواوشي" data-price="150" aria-label="أضف بايتس حواوشي إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">رول كفتة</span></div>
+            <div class="item-side">
+              <span class="price">125 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="4-2" data-name="رول كفتة" data-price="125" aria-label="أضف رول كفتة إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">بوريتو شاورما</span></div>
+            <div class="item-side">
+              <span class="price">150 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="4-3" data-name="بوريتو شاورما" data-price="150" aria-label="أضف بوريتو شاورما إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">ريزو شاورما</span></div>
+            <div class="item-side">
+              <span class="price">150 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="4-4" data-name="ريزو شاورما" data-price="150" aria-label="أضف ريزو شاورما إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">دجاج كرسي</span></div>
+            <div class="item-side">
+              <span class="price">125 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="4-5" data-name="دجاج كرسي" data-price="125" aria-label="أضف دجاج كرسي إلى السلة">+</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="sec" id="sec-6">
+        <div class="sec-head">
+          <h2>مشروبات</h2>
+          <span class="sec-count">٦ أصناف</span>
+        </div>
+        <ul class="items">
+          <li class="item">
+            <div class="item-txt"><span class="item-name">عصير مانجو</span></div>
+            <div class="item-side">
+              <span class="price">40 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="5-0" data-name="عصير مانجو" data-price="40" aria-label="أضف عصير مانجو إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">مشروب غازي</span></div>
+            <div class="item-side">
+              <span class="price">25 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="5-1" data-name="مشروب غازي" data-price="25" aria-label="أضف مشروب غازي إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">مياه</span></div>
+            <div class="item-side">
+              <span class="price">15 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="5-2" data-name="مياه" data-price="15" aria-label="أضف مياه إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">ميلك شيك شوكولاتة</span></div>
+            <div class="item-side">
+              <span class="price">70 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="5-3" data-name="ميلك شيك شوكولاتة" data-price="70" aria-label="أضف ميلك شيك شوكولاتة إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">ميلك شيك كراميل</span></div>
+            <div class="item-side">
+              <span class="price">70 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="5-4" data-name="ميلك شيك كراميل" data-price="70" aria-label="أضف ميلك شيك كراميل إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">ميلك شيك مانجو</span></div>
+            <div class="item-side">
+              <span class="price">70 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="5-5" data-name="ميلك شيك مانجو" data-price="70" aria-label="أضف ميلك شيك مانجو إلى السلة">+</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="sec" id="sec-7">
+        <div class="sec-head">
+          <h2>صوصات</h2>
+          <span class="sec-count">٥ أصناف</span>
+        </div>
+        <ul class="items">
+          <li class="item">
+            <div class="item-txt"><span class="item-name">صوص الجبنة</span></div>
+            <div class="item-side">
+              <span class="price">25 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="6-0" data-name="صوص الجبنة" data-price="25" aria-label="أضف صوص الجبنة إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">باربكيو</span></div>
+            <div class="item-side">
+              <span class="price">25 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="6-1" data-name="باربكيو" data-price="25" aria-label="أضف باربكيو إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">رانش</span></div>
+            <div class="item-side">
+              <span class="price">25 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="6-2" data-name="رانش" data-price="25" aria-label="أضف رانش إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">هالابينو</span></div>
+            <div class="item-side">
+              <span class="price">25 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="6-3" data-name="هالابينو" data-price="25" aria-label="أضف هالابينو إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">هوت هوني</span></div>
+            <div class="item-side">
+              <span class="price">25 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="6-4" data-name="هوت هوني" data-price="25" aria-label="أضف هوت هوني إلى السلة">+</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="sec" id="sec-8">
+        <div class="sec-head">
+          <h2>فراخ مشوية</h2>
+          <span class="sec-count">٣ أصناف</span>
+        </div>
+        <ul class="items">
+          <li class="item">
+            <div class="item-txt"><span class="item-name">فرخة كاملة</span></div>
+            <div class="item-side">
+              <span class="price">400 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="7-0" data-name="فرخة كاملة" data-price="400" aria-label="أضف فرخة كاملة إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">نصف فرخة</span></div>
+            <div class="item-side">
+              <span class="price">250 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="7-1" data-name="نصف فرخة" data-price="250" aria-label="أضف نصف فرخة إلى السلة">+</button>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-txt"><span class="item-name">ربع فرخة</span></div>
+            <div class="item-side">
+              <span class="price">125 <em>ج.م</em></span>
+              <button class="add" type="button" data-i="7-2" data-name="ربع فرخة" data-price="125" aria-label="أضف ربع فرخة إلى السلة">+</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+  </main>
+
+  <footer class="foot">
+    <span class="fname">مومو شاورما</span>
+    <p>٧ شارع كامل مرسي، الأزاريتة والشاطبي، باب شرق، الإسكندرية</p>
+    <p>واتساب: <a href="https://wa.me/201010482014" target="_blank" rel="noopener">01010482014</a></p>
+    <p>معاينة تجريبية غير رسمية — مش الموقع الرسمي لمومو شاورما.</p>
+  </footer>
+</div>
+
+<div class="cartbar">
+  <div class="wrap">
+    <div class="info">
+      <span class="label" id="barLabel">السلة فاضية</span>
+      <span class="sum" id="barSum">0 <small>ج.م</small></span>
+    </div>
+    <button class="btn" type="button" id="openSheet">اعرض السلة</button>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet" id="sheet" aria-label="السلة" aria-hidden="true">
+  <div class="sheet-head">
+    <h2>السلة</h2>
+    <button class="close" type="button" id="closeSheet" aria-label="إغلاق السلة">×</button>
+  </div>
+  <ul class="lines" id="lines"></ul>
+  <div class="empty" id="emptyMsg">السلة فاضية — اختار من المنيو وابدأ.</div>
+  <div class="sheet-foot">
+    <div class="total-row"><span>الإجمالي</span><b id="total">0 ج.م</b></div>
+    <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">
+      <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.83 9.83 0 0 0 4.68 1.19h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2Zm5.76 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.2-4.94-4.4-.14-.2-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.17.01.41-.07.64.49.24.58.8 2 .87 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.45.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.68-.17 1.36Z"/></svg>
+      ابعت الطلب على واتساب
+    </a>
+  </div>
+</section>
+
+<script>
+(function(){
+  var WA_NUMBER = "201010482014";
+  var cart = {};                 // key -> {name, price, qty}
+  var items = {};
+
+  document.querySelectorAll(".add").forEach(function(btn){
+    var key = btn.dataset.i;
+    items[key] = { name: btn.dataset.name, price: Number(btn.dataset.price) };
+    btn.addEventListener("click", function(){
+      add(key);
+      btn.classList.add("hit");
+      setTimeout(function(){ btn.classList.remove("hit"); }, 160);
+    });
+  });
+
+  function add(key){
+    var it = items[key];
+    if(!cart[key]) cart[key] = { name: it.name, price: it.price, qty: 0 };
+    cart[key].qty += 1;
+    render();
+  }
+  function setQty(key, qty){
+    if(!cart[key]) return;
+    if(qty <= 0) delete cart[key];
+    else cart[key].qty = qty;
+    render();
+  }
+
+  function keys(){ return Object.keys(cart); }
+  function count(){ return keys().reduce(function(n,k){ return n + cart[k].qty; }, 0); }
+  function total(){ return keys().reduce(function(n,k){ return n + cart[k].qty * cart[k].price; }, 0); }
+
+  function message(){
+    var lines = ["طلب من مومو شاورما (معاينة)", ""];
+    keys().forEach(function(k){
+      var l = cart[k];
+      lines.push("• " + l.qty + " × " + l.name + " — " + (l.qty * l.price) + " ج.م");
+    });
+    lines.push("");
+    lines.push("الإجمالي: " + total() + " ج.م");
+    return lines.join("\n");
+  }
+
+  var barLabel = document.getElementById("barLabel");
+  var barSum = document.getElementById("barSum");
+  var linesEl = document.getElementById("lines");
+  var totalEl = document.getElementById("total");
+  var emptyMsg = document.getElementById("emptyMsg");
+  var waBtn = document.getElementById("waBtn");
+
+  function render(){
+    var n = count(), t = total();
+
+    barLabel.textContent = n === 0 ? "السلة فاضية" : (n === 1 ? "صنف واحد في السلة" : n + " أصناف في السلة");
+    barSum.innerHTML = t + " <small>ج.م</small>";
+    totalEl.textContent = t + " ج.م";
+
+    linesEl.innerHTML = "";
+    keys().forEach(function(k){
+      var l = cart[k];
+      var li = document.createElement("li");
+      li.className = "line";
+      li.innerHTML = '<div class="line-txt"><span class="line-name"></span>' +
+        '<span class="line-price">' + (l.price * l.qty) + ' ج.م' + (l.qty > 1 ? ' · ' + l.price + ' ج.م للصنف' : '') + '</span></div>' +
+        '<div class="stepper"><button type="button" class="minus" aria-label="قلل">−</button>' +
+        '<span>' + l.qty + '</span>' +
+        '<button type="button" class="plus" aria-label="زيد">+</button></div>';
+      li.querySelector(".line-name").textContent = l.name;
+      li.querySelector(".minus").addEventListener("click", function(){ setQty(k, cart[k].qty - 1); });
+      li.querySelector(".plus").addEventListener("click", function(){ setQty(k, cart[k].qty + 1); });
+      linesEl.appendChild(li);
+    });
+
+    emptyMsg.style.display = n === 0 ? "block" : "none";
+
+    if(n === 0){
+      waBtn.setAttribute("href", "#");
+      waBtn.setAttribute("aria-disabled", "true");
+    } else {
+      waBtn.setAttribute("href", "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message()));
+      waBtn.setAttribute("aria-disabled", "false");
+    }
+  }
+
+  waBtn.addEventListener("click", function(e){
+    if(count() === 0){ e.preventDefault(); return; }
+    waBtn.setAttribute("href", "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message()));
+  });
+
+  var sheet = document.getElementById("sheet");
+  var scrim = document.getElementById("scrim");
+  function open(){ sheet.classList.add("open"); scrim.classList.add("on"); sheet.setAttribute("aria-hidden","false"); }
+  function close(){ sheet.classList.remove("open"); scrim.classList.remove("on"); sheet.setAttribute("aria-hidden","true"); }
+  document.getElementById("openSheet").addEventListener("click", open);
+  document.getElementById("closeSheet").addEventListener("click", close);
+  scrim.addEventListener("click", close);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
+
+  render();
+  window.__momo = { add: add, count: count, total: total, message: message, wa: function(){ return waBtn.getAttribute("href"); } };
+})();
+</script>
+</body>
+</html>
