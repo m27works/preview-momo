@@ -101,7 +101,7 @@
 <div class="wrap">
   <header class="head">
     <h1>لوحة الطلبات</h1>
-    <p class="sub">مومو شاورما · الأزاريتة والشاطبي، الإسكندرية</p>
+    <p class="sub">مومو شاورما</p>
   </header>
 
   <div class="demo-note">
@@ -205,7 +205,6 @@
       li.querySelector(".o-time").textContent = fmtTime(o.ts);
       var tel = li.querySelector(".o-tel");
       tel.textContent = o.mobile || "";
-      tel.setAttribute("href", "tel:" + (o.mobile || ""));
       li.querySelector(".o-area").textContent = o.area || "";
       li.querySelector(".o-items").textContent = itemsTxt;
       if(o.notes) li.querySelector(".o-notes").textContent = "ملاحظات: " + o.notes;
@@ -229,13 +228,13 @@
   }
 
   var SAMPLES = [
-    { name:"منى عبد الرحمن", mobile:"01012345678", area:"الأزاريتة، شارع كامل مرسي", notes:"من غير بصل",
+    { name:"منى عبد الرحمن", mobile:"", area:"", notes:"من غير بصل",
       items:[{name:"كاساديا شاورما لحمة",price:200,qty:1},{name:"بطاطس مقلية",price:55,qty:1}], status:"new", minsAgo:35 },
-    { name:"أحمد سامي", mobile:"01123456789", area:"سموحة، شارع فوزي معاذ", notes:"",
+    { name:"أحمد سامي", mobile:"", area:"", notes:"",
       items:[{name:"رول فراخ",price:120,qty:2},{name:"صوص الجبنة",price:25,qty:2}], status:"prep", minsAgo:120 },
-    { name:"كريم مصطفى", mobile:"01234567890", area:"الشاطبي، شارع بورسعيد", notes:"حار زيادة",
+    { name:"كريم مصطفى", mobile:"", area:"", notes:"حار زيادة",
       items:[{name:"تاكو شاورما",price:150,qty:1},{name:"مياه",price:15,qty:1}], status:"done", minsAgo:1560 },
-    { name:"سارة حسن", mobile:"01555667788", area:"العطارين، محطة مصر", notes:"",
+    { name:"سارة حسن", mobile:"", area:"", notes:"",
       items:[{name:"فرخة كاملة",price:400,qty:1},{name:"باربكيو",price:25,qty:2}], status:"done", minsAgo:3000 }
   ];
 
